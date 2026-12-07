@@ -154,41 +154,54 @@ function itemList(p, kind, items, cls){
   return ul;
 }
 const path = (p,kind) => '/api/list/' + p.id + '/' + kind;
+function ask(message, value='', confirmation=false){
+  return new Promise(resolve => {
+    const dialog=document.createElement('dialog');
+    const form=document.createElement('form'); form.method='dialog';
+    const label=document.createElement('p'); label.textContent=message;
+    const input=document.createElement('input'); input.value=value; input.style.width='100%';
+    const cancel=document.createElement('button'); cancel.textContent='Cancel'; cancel.value='cancel';
+    const save=document.createElement('button'); save.textContent=confirmation?'Confirm':'Save'; save.value='save';
+    form.append(label); if(!confirmation) form.append(input); form.append(cancel,save); dialog.append(form); document.body.append(dialog);
+    dialog.addEventListener('close',()=>{const result=dialog.returnValue==='save'?(confirmation?true:input.value):(confirmation?false:null); dialog.remove(); resolve(result);},{once:true});
+    dialog.showModal(); if(!confirmation) input.focus();
+  });
+}
 async function add(p,kind){
-  const text = prompt(kind==='wishes' ? 'New wish for '+p.name+':' : 'New good deed for '+p.name+':');
+  const text = await ask(kind==='wishes' ? 'New wish for '+p.name+':' : 'New good deed for '+p.name+':');
   if(text && text.trim()) await write('POST', path(p,kind), {text});
 }
 async function edit(p,kind,old){
-  const text = prompt('Change it to:', old);
+  const text = await ask('Change it to:', old);
   if(text && text.trim() && text!==old) await write('PUT', path(p,kind), {old, new:text});
 }
 async function removeItem(p,kind,text){
-  if(confirm('Remove "'+text+'" from '+p.name+"'s list?")) await write('DELETE', path(p,kind)+'?text='+encodeURIComponent(text));
+  if(await ask('Remove "'+text+'" from '+p.name+"'s list?", '', true)) await write('DELETE', path(p,kind)+'?text='+encodeURIComponent(text));
 }
 async function addPerson(path){
-  const name = prompt('Name to add (fix what the phone line heard):');
+  const name = await ask('Name to add (fix what the phone line heard):');
   if(!name || !name.trim()) return;
-  const team = prompt('Team (optional):', '');
+  const team = await ask('Team (optional):', '');
   await write('POST', path, {name, team: team && team.trim() ? team : null});
 }
 const addManual = () => addPerson('/api/list');
 const addName = p => addPerson('/api/list/' + p.id + '/people');
 async function rename(p){
-  const name = prompt('Correct name for "'+p.name+'":', p.name);
+  const name = await ask('Correct name for "'+p.name+'":', p.name);
   if(!name || !name.trim() || name===p.name) return;
   if(await write('POST', '/api/list/'+p.id+'/rename', {name}) ) $('msg').textContent='Renamed. If '+name.trim()+' was already on the list, the two were merged.';
 }
 async function nameCall(x){
-  const name = prompt('Who was on this call?');
+  const name = await ask('Who was on this call?');
   if(!name || !name.trim()) return;
   await write('POST', '/api/list/calls/'+x.id+'/people', {name});
 }
 async function editTeam(p){
-  const team = prompt('Team for '+p.name+':', p.team||'');
+  const team = await ask('Team for '+p.name+':', p.team||'');
   if(team!==null) await write('PATCH', '/api/list/'+p.id, {team});
 }
 async function removePerson(p){
-  if(confirm('Delete '+p.name+' and everything stored about them (list, memories, name on calls)? This cannot be undone.'))
+  if(await ask('Delete '+p.name+' and everything stored about them (list, memories, name on calls)? This cannot be undone.', '', true))
     await write('DELETE', '/api/list/'+p.id);
 }
 function el(tag, text, cls){const e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e;}

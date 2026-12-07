@@ -4,6 +4,23 @@ Call Santa from any phone. Santa (an LLM speaking through Twilio ConversationRel
 
 Python port of the architecture in [Forge Virtual Vanguard](https://github.com/kaustavdm/forge-virtual-vanguard) (Twilio's ConversationRelay workshop), with a pluggable storage layer and an automatically provisioned MongoDB backend.
 
+## About this workshop project
+
+This repository is Siddhesh Kamble's workshop project from **MUG Dublin × Twilio — Build an AI-Powered Santa Help Desk**, held on **4 December 2026** at Twilio's Dublin office in partnership with MongoDB.
+
+The Santa hotline, storage implementation, dashboard, and workshop exercises come from the provided workshop code. This repository preserves that reference application; it is not an application written from scratch by the attendee. My changes include replacing the list editor's native browser prompts with in-page dialogs for embedded-browser compatibility. Local credentials and live database records are excluded.
+
+### Credits
+
+- **Darragh O'Connor** — original workshop repository; the original MIT copyright notice is preserved in [LICENSE](LICENSE).
+- **Twilio and MongoDB** — workshop and technology sessions.
+- Event hosts: **Iris Ouyang, Harshit Mehta, Suhani Chawla, and Darragh O'Connor**.
+- [Forge Virtual Vanguard](https://github.com/kaustavdm/forge-virtual-vanguard) — upstream architecture referenced by the workshop.
+
+I also completed MongoDB Quests at the event. Those exercises were not saved and are not included here.
+
+For a concise setup using your own accounts and credentials, see **[SETUP.md](SETUP.md)**.
+
 ## Choose your path
 
 - **Just want to run Santa?** Follow the [walkthrough](walkthrough.md) from setup through your first call.
