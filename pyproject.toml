@@ -1,0 +1,54 @@
+[project]
+name = "santa-line"
+version = "0.1.0"
+description = "Call Santa: a Twilio ConversationRelay voice agent that keeps Santa's list"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "openai>=1.60",
+    "twilio>=9.4",
+    "pymongo>=4.13",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.12",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+santa-line = "santa_line.main:run"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "pytest-timeout>=2.4.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+# Fail (rather than hang) when a workshop TODO leaves a WebSocket waiting forever.
+timeout = 10
+timeout_method = "signal"
+markers = [
+    "section2: RUNBOOK section 2, TwiML routes",
+    "section3: RUNBOOK section 3, WebSocket session",
+    "section4: RUNBOOK section 4, LLM, tools and ending the call",
+    "section5: RUNBOOK section 5, storage",
+    "section6: RUNBOOK section 6, security",
+    "live1: RUNBOOK 5.6.1, live code: list_calls",
+    "live2: RUNBOOK 5.6.2, live code: editing inside arrays",
+    "live3: RUNBOOK 5.6.3, live code: delete and rename across collections",
+    "live4: RUNBOOK 5.6.4, live code: phone masking",
+    "atlas: live Atlas auto-embedding contract (requires --run-atlas)",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["santa_line", "santa_line_ui", "santa_line_infra"]

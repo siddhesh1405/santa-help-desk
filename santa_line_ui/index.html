@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa’s Memory Explorer</title>
+  <link rel="stylesheet" href="/memories/assets/style.css">
+  <script src="/memories/assets/app.js" defer></script>
+</head>
+<body>
+  <header><p class="eyebrow">SANTA LINE · MONGODB WORKSHOP</p><h1>Santa’s Memory Explorer</h1>
+    <p>Tell a story. Hang up. Call back. See what Santa remembers.</p></header>
+  <main>
+    <section class="access" aria-label="Dashboard access">
+      <form id="login"><label>Organizer access token <input id="token" type="password" required autocomplete="off" placeholder="Your ADMIN_TOKEN"></label><button>Connect</button></form>
+      <button id="logout" hidden>Disconnect & clear</button>
+      <p class="muted">The token stays in this tab’s memory. Database credentials never enter the browser.</p>
+    </section>
+    <p id="error" role="alert"></p>
+    <div id="workspace" hidden>
+      <section class="toolbar"><label>Caller <select id="people"><option value="">Waiting for a caller…</option></select></label>
+        <button id="refresh">Refresh</button><span id="state" role="status"></span></section>
+      <p id="demo" class="notice"></p>
+      <section id="generation-controls" class="panel" hidden>
+        <h2>Invent a Christmas history</h2>
+        <p class="muted">Two LLM calls: invent three past conversations, then extract their memories. Generated records are fictional and kept separate from caller-supplied facts. Up to three batches per caller; clear generated history to start fresh.</p>
+        <form id="generate">
+          <label>Story theme <select id="theme"><option value="surprise">Surprise me</option><option value="outdoors">Outdoor adventures</option><option value="creative">Creative hobbies</option><option value="technology">Technology & making</option></select></label>
+          <button id="generate-button">Generate fictional history</button>
+          <button id="retry-generation" type="button" hidden>Retry this batch</button>
+          <button id="clear-generated" type="button" class="secondary">Clear generated history</button>
+        </form>
+        <p id="generation-status" role="status" aria-live="polite">Select a caller who has granted memory permission.</p>
+        <ol id="generation-steps" class="steps" aria-label="Generation progress">
+          <li data-stage="generating">Conversations</li><li data-stage="extracting">Extraction</li>
+          <li data-stage="saving">Storage</li><li data-stage="embedding">Embeddings</li>
+        </ol>
+      </section>
+      <div class="story-layout">
+        <div>
+          <section class="panel"><h2>Memory map</h2><p id="map-status" class="muted">Waiting for embeddings…</p>
+            <svg id="map" viewBox="0 0 600 380" role="img" aria-label="Two-dimensional PCA projection of actual memory embeddings"></svg>
+            <p id="map-detail" role="status">Hover or focus a point to inspect a memory.</p>
+            <p class="muted">Blue: declared current · purple: declared past · gold ring: retrieved. PCA distorts distances; Atlas ranks in the original vector space.</p>
+          </section>
+          <section class="panel"><h2>Saved memories <span id="count" class="badge">0</span></h2>
+            <p class="muted">Dated statements, not full transcripts. Follow a source link to the generated caller message on the right.</p>
+            <div id="facts" class="scroll"></div></section>
+          <section class="panel"><h2>Ask the memory</h2>
+            <form id="search"><label class="grow">Semantic query <input id="query" required maxlength="300" placeholder="What would suit my weekends outdoors?"></label><button id="search-button">Retrieve</button></form>
+            <p id="search-status" role="status">Uses the same retrieval service as Santa’s phone tools. Scores are similarity scores, not confidence percentages.</p>
+            <div id="results"></div><details><summary>Inspect the aggregation pipeline</summary><pre id="pipeline">Run a query to inspect it.</pre></details>
+          </section>
+        </div>
+        <aside class="panel conversation-panel" aria-label="Fictional conversation viewer">
+          <p class="eyebrow">FICTIONAL · LLM-GENERATED</p><h2>Past conversations</h2>
+          <p id="conversation-status" class="notice">Ready to invent a fictional Christmas story.</p>
+          <p class="muted">Each conversation is displayed after generation finishes, not streamed token by token. These are simulated calls, not recordings.</p>
+          <div id="conversations" class="conversation-scroll"><p class="muted">Generated Santa and caller messages will appear here, grouped by Christmas year.</p></div>
+        </aside>
+      </div>
+      <div class="grid">
+        <section class="panel"><h2>Christmas history</h2><div id="gifts"></div><h3>Current wish list</h3><div id="wishes"></div></section>
+        <section class="panel"><h2>Recent retrieval activity</h2><p class="muted">Phone and dashboard retrievals; temporary, at most 10 minutes. This is not a transcript.</p><div id="activity" class="scroll"></div></section>
+      </div>
+      <footer id="limits"></footer>
+    </div>
+  </main>
+</body></html>

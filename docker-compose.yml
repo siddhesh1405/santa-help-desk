@@ -1,0 +1,13 @@
+# Local MongoDB for trying the Mongo backend before the real one is provided:
+#   docker compose up -d mongo
+#   MONGODB_URI=mongodb://localhost:27017 uv run santa-line
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

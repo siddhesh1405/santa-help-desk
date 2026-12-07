@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santa Line Workshop Handout</title>
+<style>
+  @page { size: Letter; margin: 0.4in; }
+  * { box-sizing: border-box; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 8.6pt; line-height: 1.32; color: #1b1b1b; margin: 0; }
+  header { background: #b3122a; color: #fff; padding: 9px 14px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 17pt; margin: 0; }
+  header p { margin: 0; font-size: 9pt; text-align: right; }
+  h2 { font-size: 9.6pt; margin: 9px 0 3px; color: #b3122a; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1.5px solid #b3122a; padding-bottom: 1px; }
+  .cols { display: flex; gap: 14px; }
+  .col { flex: 1; }
+  ol, ul { margin: 2px 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  code { font-family: Menlo, Courier, monospace; font-size: 7.8pt; background: #f1f1f1; padding: 0 2px; border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 2px 0; }
+  td, th { border: 1px solid #ccc; padding: 2px 4px; text-align: left; vertical-align: top; }
+  th { background: #f6e3e6; }
+  .flow { display: flex; align-items: stretch; gap: 3px; margin-top: 6px; }
+  .flow div { flex: 1; border: 1.5px solid #1b6b3a; border-radius: 5px; padding: 3px 4px; text-align: center; background: #eef7f1; font-size: 8pt; }
+  .flow span { align-self: center; color: #1b6b3a; font-weight: bold; }
+  .note { background: #fff6dc; border-left: 3px solid #e0a800; padding: 3px 6px; margin-top: 5px; }
+  footer { margin-top: 7px; font-size: 7.6pt; color: #555; border-top: 1px solid #ccc; padding-top: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎅 Santa Line: Voice AI + MongoDB</h1>
+  <p>Workshop handout<br>Twilio ConversationRelay · FastAPI · LLM · MongoDB Atlas</p>
+</header>
+
+<div class="flow">
+  <div><b>Caller</b><br>phone call</div><span>→</span>
+  <div><b>Twilio ConversationRelay</b><br>speech ⇄ text</div><span>→</span>
+  <div><b>Your FastAPI app</b><br><code>/twiml</code> · <code>/ws</code></div><span>→</span>
+  <div><b>LLM + tools</b><br>streaming replies</div><span>→</span>
+  <div><b>MongoDB Atlas</b><br>list &amp; memory</div>
+</div>
+<p style="margin:3px 0 0"><b>The idea:</b> Twilio turns the call into text over a WebSocket; your server decides what Santa says; MongoDB remembers who called and what they wished for.</p>
+
+<div class="cols">
+<div class="col">
+
+<h2>What you'll see</h2>
+<ol>
+  <li><b>Connect:</b> a call hits <code>/twiml</code>, which answers with TwiML that opens a WebSocket back to your server.</li>
+  <li><b>Barge-in:</b> each reply is a cancellable asyncio task. When the caller interrupts, history is trimmed to what they actually heard.</li>
+  <li><b>Tools:</b> the LLM writes to the list only through tools (<code>save_person</code>, <code>add_wishes</code>, <code>end_call</code>…). No inventing data.</li>
+  <li><b>Remember:</b> wishes live in MongoDB and survive an app restart.</li>
+  <li><b>Semantic memory:</b> Atlas auto-embeds facts; <code>$vectorSearch</code> finds meaning, filtered per caller.</li>
+  <li><b>Lock it down:</b> signed requests, per-call WebSocket tokens, speaker rule.</li>
+</ol>
+
+<h2>MongoDB ideas</h2>
+<ul>
+  <li><b>One person = one document</b>, wishes embedded: <code>people</code> keyed by <code>(caller_phone, name_key)</code>.</li>
+  <li><b>Atomic updates:</b> <code>$set</code> / <code>$setOnInsert</code> upserts; <code>$push</code> with a <code>"wishes.key": {"$ne": key}</code> guard dedupes; <code>$pull</code> removes.</li>
+  <li><b>Async driver:</b> PyMongo <code>AsyncMongoClient</code> (Motor is deprecated).</li>
+  <li><b>Vector search:</b> <code>$vectorSearch</code> on <code>memories_vector</code> with caller + name filters.</li>
+  <li><b>Free ephemeral Atlas cluster:</b> created on first start, no signup or connection string.</li>
+</ul>
+
+<h2>Key files</h2>
+<table>
+  <tr><th><code>build/santa_line/</code></th><th>Role</th></tr>
+  <tr><td><code>main.py</code></td><td><code>/twiml</code>, <code>/call-ended</code>, <code>/ws</code></td></tr>
+  <tr><td><code>relay.py</code></td><td>One object per call: prompt, interrupt, goodbye</td></tr>
+  <tr><td><code>prompts.py</code> · <code>tools.py</code></td><td>Santa's persona and tools</td></tr>
+  <tr><td><code>storage/mongo.py</code></td><td>People and wishes in MongoDB</td></tr>
+  <tr><td><code>storage/mongo_facts.py</code></td><td>Memory upsert and vector recall</td></tr>
+</table>
+<p style="margin:2px 0 0"><code>build/</code> is your scaffold (look for <code>TODO(n)</code>). <code>santa_line/</code> is the finished solution.</p>
+
+</div>
+<div class="col">
+
+<h2>Commands</h2>
+<table>
+  <tr><td><code>uv sync</code></td><td>Install dependencies</td></tr>
+  <tr><td><code>make run</code></td><td>Run the finished app</td></tr>
+  <tr><td><code>make run-build</code></td><td>Run <b>your</b> build</td></tr>
+  <tr><td><code>make test-build S=3</code></td><td>Check section 3 (omit <code>S</code> for all)</td></tr>
+  <tr><td><code>make restart</code></td><td>Restart after changing <code>.env</code></td></tr>
+  <tr><td><code>make check-llm</code></td><td>Verify your LLM endpoint</td></tr>
+  <tr><td><code>make provision-cluster</code></td><td>Warm up the Atlas cluster</td></tr>
+  <tr><td><code>ngrok http 8000</code></td><td>Public URL for Twilio</td></tr>
+</table>
+<div class="note">Use <code>make</code> targets, not <code>python -m pytest</code>. It would load the finished app instead of your build.</div>
+
+<h2>Setup checklist (before the session)</h2>
+<ul style="list-style:none;padding-left:2px">
+  <li>☐ Upgraded Twilio account + Voice number; <b>AI Features Addendum</b> accepted</li>
+  <li>☐ Twilio <b>Auth Token</b> from the same account as your number</li>
+  <li>☐ ngrok installed and logged in</li>
+  <li>☐ LLM key with streaming Responses API + function tools</li>
+  <li>☐ <code>cp .env.example .env</code> and fill it in</li>
+  <li>☐ <code>make provision-cluster</code> (a day or two before)</li>
+  <li>☐ Number's webhook: <b>Webhook</b>, <code>https://&lt;ngrok-host&gt;/twiml</code>, POST</li>
+  <li>☐ Test call: Santa greets you</li>
+</ul>
+
+<h2>Key <code>.env</code> settings</h2>
+<table>
+  <tr><td><code>TWILIO_AUTH_TOKEN</code></td><td>Required; signs and checks requests</td></tr>
+  <tr><td><code>PUBLIC_BASE_URL</code></td><td>Your ngrok URL (changes on restart)</td></tr>
+  <tr><td><code>OPENAI_API_KEY</code> · <code>MODEL</code></td><td>The LLM</td></tr>
+  <tr><td><code>ENABLE_MEMORY</code></td><td>Turns on semantic memory</td></tr>
+  <tr><td><code>ADMIN_TOKEN</code></td><td>Passphrase for admin pages; keep private</td></tr>
+</table>
+
+<h2>If a call fails: check <code>localhost:4040</code></h2>
+<table>
+  <tr><td>No requests</td><td>Wrong URL, Studio Flow still selected, or other account</td></tr>
+  <tr><td><code>POST / 405</code></td><td>Webhook URL is missing <code>/twiml</code></td></tr>
+  <tr><td><code>/twiml 403</code></td><td>Wrong auth token or stale <code>PUBLIC_BASE_URL</code></td></tr>
+  <tr><td>502 / 504</td><td>App isn't running on port 8000</td></tr>
+</table>
+
+</div>
+</div>
+
+<footer>
+  <b>Never share:</b> <code>.env</code>, <code>.secrets/</code>, your Auth Token or <code>ADMIN_TOKEN</code>. · Docs: twilio.com/docs/voice/conversationrelay · Full steps in <code>RUNBOOK.md</code> · Setup list in <code>pre_work_item.md</code>
+</footer>
+
+</body>
+</html>

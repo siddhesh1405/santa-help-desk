@@ -1,0 +1,243 @@
+[
+  {
+    "name": "Craig",
+    "team": "Platform Engineering",
+    "phone": "+447700900101",
+    "wishes": [
+      "Steam Deck OLED",
+      "Hollow Knight: Silksong",
+      "mechanical keyboard with silent switches"
+    ],
+    "good_deeds": [
+      "Stayed up until 3am to fix the build pipeline so everyone could go home"
+    ],
+    "facts": [
+      "Plays Football Manager as Manchester City and refuses to talk about the derby",
+      "Streams speedruns on Twitch at weekends"
+    ],
+    "past_gifts": [
+      {
+        "item": "Raspberry Pi 5",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Priya",
+    "team": "Security",
+    "phone": "+447700900102",
+    "wishes": [
+      "YubiKey 5C NFC",
+      "Baldur's Gate 3 collector's edition",
+      "noise-cancelling headphones"
+    ],
+    "good_deeds": [
+      "Ran a phishing awareness session and baked brownies for it"
+    ],
+    "facts": [
+      "Plays Baldur's Gate 3 as a chaotic good rogue",
+      "Cycles to the office along the Bridgewater Canal"
+    ],
+    "past_gifts": [
+      {
+        "item": "Lockpicking set",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Declan",
+    "team": "Cloud Infrastructure",
+    "phone": "+447700900103",
+    "wishes": [
+      "Elden Ring: Nightreign",
+      "RGB cable ties (he says it is for cable management)",
+      "a bigger monitor"
+    ],
+    "good_deeds": [
+      "Rightsized the cloud bill and saved the Christmas party budget"
+    ],
+    "facts": [
+      "Season ticket holder at Old Trafford and long-suffering",
+      "Has 400 unplayed games in his Steam library"
+    ],
+    "past_gifts": [
+      {
+        "item": "Steam gift card",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Aisha",
+    "team": "Data and Analytics",
+    "phone": "+447700900104",
+    "wishes": [
+      "Stardew Valley board game",
+      "standing desk mat",
+      "a decent espresso machine"
+    ],
+    "good_deeds": [
+      "Taught three colleagues SQL on her lunch break"
+    ],
+    "facts": [
+      "Plays Stardew Valley every evening and has a very organised farm",
+      "Loves the Northern Quarter coffee scene"
+    ],
+    "past_gifts": [
+      {
+        "item": "Kindle Paperwhite",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Tom",
+    "team": "Service Desk",
+    "phone": "+447700900105",
+    "wishes": [
+      "Nintendo Switch 2",
+      "Mario Kart World",
+      "a stress ball shaped like a server"
+    ],
+    "good_deeds": [
+      "Reset 40 passwords this week with a smile"
+    ],
+    "facts": [
+      "Hosts the office Mario Kart tournament",
+      "Supports Manchester United and says so loudly"
+    ],
+    "past_gifts": [
+      {
+        "item": "Retro game console",
+        "year": 2024,
+        "status": "wished_for"
+      }
+    ]
+  },
+  {
+    "name": "Sophie",
+    "team": "Software Development",
+    "phone": "+447700900106",
+    "wishes": [
+      "Hades II",
+      "ergonomic vertical mouse",
+      "a rubber duck for debugging"
+    ],
+    "good_deeds": [
+      "Reviewed pull requests within the hour all month"
+    ],
+    "facts": [
+      "Streams game dev sessions on Twitch",
+      "Fan of Manchester City and the Etihad on matchdays"
+    ],
+    "past_gifts": [
+      {
+        "item": "Mechanical keyboard",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Marcus",
+    "team": "Networking",
+    "phone": "+447700900107",
+    "wishes": [
+      "Cities: Skylines II",
+      "a label maker",
+      "fibre optic Christmas tree"
+    ],
+    "good_deeds": [
+      "Replaced the flaky office Wi-Fi access points on a Saturday"
+    ],
+    "facts": [
+      "Plays Cities: Skylines and obsesses over traffic flow",
+      "Walks the Peak District most weekends"
+    ],
+    "past_gifts": [
+      {
+        "item": "Cable tester",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Hannah",
+    "team": "DevOps",
+    "phone": "+447700900108",
+    "wishes": [
+      "Factorio",
+      "a quiet on-call week",
+      "Home Assistant starter kit"
+    ],
+    "good_deeds": [
+      "Wrote the runbook everyone actually reads"
+    ],
+    "facts": [
+      "Plays Factorio and says the factory must grow",
+      "Runs a home lab in the spare bedroom"
+    ],
+    "past_gifts": [
+      {
+        "item": "Mini PC for her home lab",
+        "year": 2024,
+        "status": "received"
+      }
+    ],
+    "flag": "Demo: caller sounded stressed about the on-call rota; organizer may want to check in"
+  },
+  {
+    "name": "Imran",
+    "team": "IT Management",
+    "phone": "+447700900109",
+    "wishes": [
+      "Civilization VII",
+      "a decent office kettle",
+      "fewer meetings"
+    ],
+    "good_deeds": [
+      "Brought the whole team curry from the Curry Mile after the release"
+    ],
+    "facts": [
+      "Plays Civilization and one more turn becomes 3am",
+      "Big on Curry Mile takeaways"
+    ],
+    "past_gifts": [
+      {
+        "item": "Fancy notebook",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  },
+  {
+    "name": "Jess",
+    "team": "Quality Assurance",
+    "phone": "+447700900110",
+    "wishes": [
+      "Cyberpunk 2077 Phantom Liberty",
+      "a bug-shaped plush toy",
+      "tickets to a gig at the Albert Hall"
+    ],
+    "good_deeds": [
+      "Found a critical bug on Christmas Eve and still smiled"
+    ],
+    "facts": [
+      "Plays Cyberpunk 2077 and enjoys reporting glitches",
+      "Loves live music in Manchester"
+    ],
+    "past_gifts": [
+      {
+        "item": "Concert tickets",
+        "year": 2024,
+        "status": "received"
+      }
+    ]
+  }
+]

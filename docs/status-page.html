@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Line: reading the status page</title>
+<style>
+ :root{color-scheme:light dark}
+ body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}
+ img{max-width:100%;max-height:34rem;border-radius:8px;border:1px solid #8884}
+ .shot{text-align:center}
+ table{border-collapse:collapse;width:100%;font-size:.92rem}
+ th,td{border:1px solid #8886;padding:.45rem .6rem;text-align:left;vertical-align:top}
+ th{background:#8882}
+ code{background:#8883;padding:.05rem .3rem;border-radius:4px}
+ footer{opacity:.6;font-size:.8rem;margin-top:2rem}
+</style></head><body>
+<h1>Santa Line: reading the status page</h1>
+<p>Open <code>http://localhost:8000/</code> to see the hotline number and the health of each component. The screenshot shows a typical local setup: the server, webhook security and OpenAI are green, and the rest are amber warnings.</p>
+<p class="shot"><img src="https://github.com/user-attachments/assets/d7058a76-1d0e-4e18-87e4-7b27bd565084" alt="Santa Line status page"></p>
+<table><thead><tr><th>Row</th><th>What it checks</th><th>Amber/red means</th><th>Fix</th></tr></thead><tbody><tr><td>Santa Line server</td><td>The app is up and accepting requests</td><td>Red: the page can't load</td><td><code>make restart</code></td></tr><tr><td>Storage</td><td>Whether people and wish lists are kept in memory or MongoDB</td><td>Amber "In-memory (lost on restart)": all data vanishes when the app restarts</td><td>Switch to MongoDB (see "Plugging in MongoDB" / section 5.3)</td></tr><tr><td>Public URL / tunnel</td><td><code>PUBLIC_BASE_URL</code> is set and reachable from outside</td><td>Amber "not set; not checked": the check was skipped. Red: the tunnel is unreachable</td><td>Start ngrok, set <code>PUBLIC_BASE_URL</code>, <code>make restart</code></td></tr><tr><td>Twilio webhook security</td><td><code>TWILIO_AUTH_TOKEN</code> is set, so request signatures are enforced</td><td>Amber: unsigned requests would be accepted</td><td>Set <code>TWILIO_AUTH_TOKEN</code></td></tr><tr><td>OpenAI (Santa's brain)</td><td>An OpenAI key is configured, and which model is used</td><td>Amber/red: Santa can't think</td><td>Set <code>OPENAI_API_KEY</code></td></tr><tr><td>Elf helpline transfer</td><td><code>ELF_HELPLINE_NUMBER</code> is set</td><td>Amber "Not configured": no live transfer, Santa says the elves are busy</td><td>Optional: set <code>ELF_HELPLINE_NUMBER=+1…</code></td></tr><tr><td>Elves' admin API</td><td><code>ADMIN_TOKEN</code> is set</td><td>Amber "Disabled": the read-only organizer API returns 404</td><td>Optional: set a long random <code>ADMIN_TOKEN</code></td></tr></tbody></table>
+<p>The banner summarizes the worst row: green "All systems operational", amber "Running with warnings", red "Something is down". The page never shows secrets, only ok/warn/down and a short note. Amber rows for optional features (helpline, admin API) are fine for local testing, but fix them before sharing the number.</p>
+<footer>Generated from docs/status-page.md by scripts/sync_docs.py. Do not edit by hand.</footer>
+</body></html>
